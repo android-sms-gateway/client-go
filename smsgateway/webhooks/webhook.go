@@ -9,11 +9,11 @@ const (
 	// Deprecated: use smsgateway package instead.
 	EventTypeSmsReceived EventType = smsgateway.WebhookEventSmsReceived
 	// Deprecated: use smsgateway package instead.
-	EventTypeSmsSent EventType = smsgateway.WebhookEventSmsSent
+	EventTypeSmsSent EventType = "sms:sent"
 	// Deprecated: use smsgateway package instead.
-	EventTypeSmsDelivered EventType = smsgateway.WebhookEventSmsDelivered
+	EventTypeSmsDelivered EventType = "sms:delivered"
 	// Deprecated: use smsgateway package instead.
-	EventTypeSmsFailed EventType = smsgateway.WebhookEventSmsFailed
+	EventTypeSmsFailed EventType = "sms:failed"
 	// Deprecated: use smsgateway package instead.
 	EventTypeSystemPing EventType = smsgateway.WebhookEventSystemPing
 )

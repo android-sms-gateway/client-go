@@ -8,12 +8,20 @@ import (
 type WebhookEvent = string
 
 const (
-	WebhookEventSmsReceived          WebhookEvent = "sms:received"            // Triggered when an SMS is received.
-	WebhookEventSmsDataReceived      WebhookEvent = "sms:data-received"       // Triggered when a data SMS is received.
-	WebhookEventSmsSent              WebhookEvent = "sms:sent"                // Triggered when an SMS is sent.
-	WebhookEventSmsDelivered         WebhookEvent = "sms:delivered"           // Triggered when an SMS is delivered.
-	WebhookEventSmsFailed            WebhookEvent = "sms:failed"              // Triggered when an SMS processing fails.
+	WebhookEventSmsReceived     WebhookEvent = "sms:received"      // Triggered when an SMS is received.
+	WebhookEventSmsDataReceived WebhookEvent = "sms:data-received" // Triggered when a data SMS is received.
+	// Deprecated: Use WebhookEventMessageSent instead.
+	WebhookEventSmsSent WebhookEvent = "sms:sent" // Triggered when an SMS is sent.
+	// Deprecated: Use WebhookEventMessageDelivered instead.
+	WebhookEventSmsDelivered WebhookEvent = "sms:delivered" // Triggered when an SMS is delivered.
+	// Deprecated: Use WebhookEventMessageFailed instead.
+	WebhookEventSmsFailed WebhookEvent = "sms:failed" // Triggered when an SMS processing fails.
+	// Deprecated: Use WebhookEventMessageCancelled instead.
 	WebhookEventSmsCancelled         WebhookEvent = "sms:cancelled"           // Triggered when an SMS is cancelled.
+	WebhookEventMessageSent          WebhookEvent = "message:sent"            // Triggered when a message is sent.
+	WebhookEventMessageDelivered     WebhookEvent = "message:delivered"       // Triggered when a message is delivered.
+	WebhookEventMessageFailed        WebhookEvent = "message:failed"          // Triggered when message processing fails.
+	WebhookEventMessageCancelled     WebhookEvent = "message:cancelled"       // Triggered when a message is cancelled.
 	WebhookEventSystemPing           WebhookEvent = "system:ping"             // Triggered when the device pings the server.
 	WebhookEventMmsReceived          WebhookEvent = "mms:received"            // Triggered when an MMS is received.
 	WebhookEventMmsDownloaded        WebhookEvent = "mms:downloaded"          // Triggered when an MMS is downloaded.
@@ -32,6 +40,10 @@ var webhookEventTypes = []WebhookEvent{
 	WebhookEventSmsDelivered,
 	WebhookEventSmsFailed,
 	WebhookEventSmsCancelled,
+	WebhookEventMessageSent,
+	WebhookEventMessageDelivered,
+	WebhookEventMessageFailed,
+	WebhookEventMessageCancelled,
 	WebhookEventSystemPing,
 	WebhookEventMmsReceived,
 	WebhookEventMmsDownloaded,
