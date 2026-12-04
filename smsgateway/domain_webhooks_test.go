@@ -21,6 +21,31 @@ func TestIsValidEventType(t *testing.T) {
 			want: true,
 		},
 		{
+			name: "Valid legacy sms:sent event type",
+			e:    smsgateway.WebhookEventSmsSent,
+			want: true,
+		},
+		{
+			name: "Valid new message:sent event type",
+			e:    smsgateway.WebhookEventMessageSent,
+			want: true,
+		},
+		{
+			name: "Valid new message:delivered event type",
+			e:    smsgateway.WebhookEventMessageDelivered,
+			want: true,
+		},
+		{
+			name: "Valid new message:failed event type",
+			e:    smsgateway.WebhookEventMessageFailed,
+			want: true,
+		},
+		{
+			name: "Valid new message:cancelled event type",
+			e:    smsgateway.WebhookEventMessageCancelled,
+			want: true,
+		},
+		{
 			name: "Invalid event type",
 			e:    "invalid:event",
 			want: false,
@@ -37,13 +62,72 @@ func TestIsValidEventType(t *testing.T) {
 }
 
 // TestWebhookEventTypes tests that the event types returned by
-// WebhookEventTypes are all valid.
+// WebhookEventTypes are all valid, unique, number 18, and include both the
+// legacy sms:* and the new message:* outgoing event names.
 func TestWebhookEventTypes(t *testing.T) {
 	t.Parallel()
-	for _, v := range smsgateway.WebhookEventTypes() {
+
+	const wantCount = 18
+
+	types := smsgateway.WebhookEventTypes()
+	if len(types) != wantCount {
+		t.Errorf("WebhookEventTypes() returned %d types, want %d", len(types), wantCount)
+	}
+
+	seen := make(map[smsgateway.WebhookEvent]struct{}, len(types))
+	for _, v := range types {
 		if !smsgateway.IsValidWebhookEvent(v) {
 			t.Errorf("event type %s is not valid", v)
 		}
+		if _, dup := seen[v]; dup {
+			t.Errorf("event type %s is duplicated", v)
+		}
+		seen[v] = struct{}{}
+	}
+
+	want := []smsgateway.WebhookEvent{
+		"message:sent",
+		"message:delivered",
+		"message:failed",
+		"message:cancelled",
+		"sms:sent",
+		"sms:delivered",
+		"sms:failed",
+		"sms:cancelled",
+	}
+	for _, v := range want {
+		if _, ok := seen[v]; !ok {
+			t.Errorf("WebhookEventTypes() missing %s", v)
+		}
+	}
+}
+
+// TestWebhookEventConstants pins the byte-exact values of the outgoing
+// message/sms event constants so the legacy names are retained and the new
+// message:* names are distinct.
+func TestWebhookEventConstants(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name string
+		got  smsgateway.WebhookEvent
+		want string
+	}{
+		{name: "message:sent", got: smsgateway.WebhookEventMessageSent, want: "message:sent"},
+		{name: "message:delivered", got: smsgateway.WebhookEventMessageDelivered, want: "message:delivered"},
+		{name: "message:failed", got: smsgateway.WebhookEventMessageFailed, want: "message:failed"},
+		{name: "message:cancelled", got: smsgateway.WebhookEventMessageCancelled, want: "message:cancelled"},
+		{name: "sms:sent", got: smsgateway.WebhookEventSmsSent, want: "sms:sent"},
+		{name: "sms:delivered", got: smsgateway.WebhookEventSmsDelivered, want: "sms:delivered"},
+		{name: "sms:failed", got: smsgateway.WebhookEventSmsFailed, want: "sms:failed"},
+		{name: "sms:cancelled", got: smsgateway.WebhookEventSmsCancelled, want: "sms:cancelled"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			if tt.got != tt.want {
+				t.Errorf("constant = %q, want %q", tt.got, tt.want)
+			}
+		})
 	}
 }
 
