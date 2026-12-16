@@ -17,8 +17,6 @@ const testAttachmentEnvelope = "$rsa-oaep-aes-256-gcm$v=1$k=1$QUFBQQ==$QUFBQQ==$
 func TestMobilePostInboxRequest_AttachmentPayloadIsOpaqueString(t *testing.T) {
 	t.Parallel()
 
-	size := int64(102400)
-
 	req := smsgateway.MobilePostInboxRequest{
 		{
 			ID:        "msg-1",
@@ -31,7 +29,6 @@ func TestMobilePostInboxRequest_AttachmentPayloadIsOpaqueString(t *testing.T) {
 					PartID:      1,
 					ContentType: "image/jpeg",
 					Name:        "$aes-256-cbc/pbkdf2-sha1$i=75000$c2FsdA==$Y2lwaGVy",
-					Size:        &size,
 					Data:        testAttachmentEnvelope,
 				},
 			},

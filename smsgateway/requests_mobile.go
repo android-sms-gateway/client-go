@@ -60,10 +60,9 @@ type MobilePatchMessageRequest []MobilePatchMessageItem
 
 // MobilePostInboxRequestItemAttachment represents an attachment in an inbox message upload.
 type MobilePostInboxRequestItemAttachment struct {
-	PartID      int64  `json:"partId"         validate:"required"         example:"1"`
-	ContentType string `json:"contentType"    validate:"required,max=128" example:"image/jpeg"`
-	Name        string `json:"name"           validate:"required,max=512" example:"part001"`
-	Size        *int64 `json:"size,omitempty"                             example:"12345"`
+	PartID      int64  `json:"partId"      validate:"required"         example:"1"`
+	ContentType string `json:"contentType" validate:"required,max=128" example:"image/jpeg"`
+	Name        string `json:"name"        validate:"required,max=512" example:"part001"`
 	// Data is the attachment payload.
 	//
 	// The payload is the opaque envelope produced by the end-to-end encryption
