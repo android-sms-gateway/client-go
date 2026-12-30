@@ -79,7 +79,7 @@ func (s DeviceSettings) Validate() error {
 // SettingsEncryption contains settings related to message encryption.
 type SettingsEncryption struct {
 	// Passphrase is the encryption passphrase. If nil or empty, encryption is disabled. Must not be used with Cloud Server.
-	Passphrase *string `json:"passphrase,omitempty" validate:"omitempty,isdefault"`
+	Passphrase *string `json:"passphrase,omitempty"`
 }
 
 // SettingsMessages contains settings related to message handling.
@@ -206,7 +206,7 @@ type SettingsWebhooks struct {
 	RetryCount *int `json:"retry_count,omitempty" validate:"omitempty,min=1"`
 
 	// SigningKey is the secret key used for signing webhook payloads. Must not be used with Cloud Server.
-	SigningKey *string `json:"signing_key,omitempty" validate:"omitempty,isdefault"`
+	SigningKey *string `json:"signing_key,omitempty"`
 }
 
 // SettingsGateway contains settings related to the gateway.
